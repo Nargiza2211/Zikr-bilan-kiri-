@@ -10,7 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Loyihani ochish
         run: |
-          for z in *.zip; do unzip -o "$z" -d .; done
+          mkdir work
+          unzip -o kerak.zip -d work
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,8 +20,9 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: APK yigish
+        working-directory: work
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: zikr-bilan-kirish-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: work/app/build/outputs/apk/debug/*.apk
