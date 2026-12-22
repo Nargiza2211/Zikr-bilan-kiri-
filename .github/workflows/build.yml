@@ -8,10 +8,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Loyihani ochish
+        with:
+          fetch-depth: 0
+      - name: Eng oxirgi zipni ochish
         run: |
+          git config core.quotepath off
+          Z=$(git log --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep -m1 '\.zip$')
+          echo "Quriladigan zip: $Z"
           mkdir work
-          unzip -o kerak.zip -d work
+          unzip -o "$Z" -d work
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
